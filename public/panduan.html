@@ -86,7 +86,7 @@
             line-height: 1.68;
             padding: 20px 16px 56px;
         }
-        .wrap { max-width: 980px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+        .wrap { max-width: 980px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; min-width: 0; position: relative; z-index: 2; }
         .wrap > *, .topbar > *, .article > *, .footer > * { min-width: 0; max-width: 100%; }
         .glass {
             background: var(--card);
@@ -162,9 +162,38 @@
             .toc a { padding: 10px 12px; font-size: 0.82rem; }
             .article p, .article li, .callout { font-size: 0.88rem; }
         }
+        .ambient-stage { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: radial-gradient(ellipse 85% 65% at 22% 18%, rgba(255, 255, 255, 0.72) 0%, transparent 58%), radial-gradient(ellipse 80% 60% at 82% 84%, rgba(186, 230, 253, 0.65) 0%, transparent 60%), linear-gradient(155deg, #d7ebff 0%, #edf5ff 50%, #dceaff 100%); transition: background 0.35s ease; }
+        [data-theme="dark"] .ambient-stage { background: radial-gradient(ellipse 85% 65% at 20% 22%, rgba(29, 78, 216, 0.24) 0%, transparent 60%), radial-gradient(ellipse 75% 58% at 82% 80%, rgba(14, 165, 233, 0.16) 0%, transparent 58%), linear-gradient(155deg, #060912 0%, #0b1326 52%, #070b16 100%); }
+        .ambient-grid { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; pointer-events: none; --grid-minor: rgba(2, 132, 199, 0.072); --grid-major: rgba(2, 132, 199, 0.155); background-image: linear-gradient(to right, var(--grid-major) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px), linear-gradient(to right, var(--grid-minor) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px); background-size: 112px 112px, 112px 112px, 28px 28px, 28px 28px; background-position: center top; -webkit-mask-image: radial-gradient(ellipse 88% 80% at 50% 42%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0.52) 58%, transparent 98%); mask-image: radial-gradient(ellipse 88% 80% at 50% 42%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0.52) 58%, transparent 98%); }
+        [data-theme="dark"] .ambient-grid { --grid-minor: rgba(148, 163, 184, 0.068); --grid-major: rgba(56, 189, 248, 0.145); }
+        .ambient-silk { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; --silk-1a: rgba(255, 255, 255, 0.72); --silk-1b: rgba(125, 211, 252, 0.34); --silk-2a: rgba(186, 230, 253, 0.56); --silk-2b: rgba(37, 99, 235, 0.18); --silk-3a: rgba(255, 255, 255, 0.52); --silk-3b: rgba(14, 165, 233, 0.24); --silk-line: rgba(255, 255, 255, 0.85); --silk-line-soft: rgba(56, 189, 248, 0.42); }
+        [data-theme="dark"] .ambient-silk { --silk-1a: rgba(56, 189, 248, 0.26); --silk-1b: rgba(37, 99, 235, 0.08); --silk-2a: rgba(125, 211, 252, 0.16); --silk-2b: rgba(99, 102, 241, 0.14); --silk-3a: rgba(224, 242, 254, 0.18); --silk-3b: rgba(14, 165, 233, 0.09); --silk-line: rgba(186, 230, 253, 0.34); --silk-line-soft: rgba(56, 189, 248, 0.24); }
+        .ambient-silk-svg { position: absolute; top: -8%; left: -8%; width: 116%; height: 116%; max-width: none; display: block; }
+        .silk-ribbon-1 { transform-origin: center; animation: silkWaveA 18s ease-in-out infinite alternate; }
+        .silk-ribbon-2 { transform-origin: center; animation: silkWaveB 24s ease-in-out infinite alternate; }
+        .silk-ribbon-3 { transform-origin: center; animation: silkWaveC 28s ease-in-out infinite alternate; }
+        @keyframes silkWaveA { 0% { transform: translate3d(-18px, 12px, 0) scale(1); } 100% { transform: translate3d(22px, -16px, 0) scale(1.03); } }
+        @keyframes silkWaveB { 0% { transform: translate3d(16px, -10px, 0) scale(1.02); } 100% { transform: translate3d(-20px, 18px, 0) scale(0.99); } }
+        @keyframes silkWaveC { 0% { transform: translate3d(-10px, -14px, 0) scale(1); } 100% { transform: translate3d(18px, 14px, 0) scale(1.025); } }
+        @media (prefers-reduced-motion: reduce) { .silk-ribbon-1, .silk-ribbon-2, .silk-ribbon-3 { animation: none !important; } }
     </style>
 </head>
 <body>
+    <div class="ambient-stage" aria-hidden="true">
+        <div class="ambient-grid"></div>
+        <div class="ambient-silk">
+            <svg class="ambient-silk-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+                <defs>
+                    <linearGradient id="erbeaSilkGrad1" x1="0%" y1="20%" x2="100%" y2="80%"><stop offset="0%" stop-color="var(--silk-1a)" stop-opacity="0.1" /><stop offset="45%" stop-color="var(--silk-1a)" stop-opacity="0.95" /><stop offset="100%" stop-color="var(--silk-1b)" stop-opacity="0.15" /></linearGradient>
+                    <linearGradient id="erbeaSilkGrad2" x1="100%" y1="15%" x2="0%" y2="85%"><stop offset="0%" stop-color="var(--silk-2a)" stop-opacity="0.15" /><stop offset="52%" stop-color="var(--silk-2b)" stop-opacity="0.9" /><stop offset="100%" stop-color="var(--silk-2a)" stop-opacity="0.1" /></linearGradient>
+                    <linearGradient id="erbeaSilkGrad3" x1="15%" y1="90%" x2="85%" y2="10%"><stop offset="0%" stop-color="var(--silk-3b)" stop-opacity="0.1" /><stop offset="50%" stop-color="var(--silk-3a)" stop-opacity="0.9" /><stop offset="100%" stop-color="var(--silk-3b)" stop-opacity="0.15" /></linearGradient>
+                </defs>
+                <g class="silk-ribbon-1"><path d="M-120,590 C210,410 470,720 820,500 C1120,310 1320,470 1580,310 L1580,530 C1310,660 1090,485 805,650 C450,855 190,545 -120,740 Z" fill="url(#erbeaSilkGrad1)" /><path d="M-120,590 C210,410 470,720 820,500 C1120,310 1320,470 1580,310" fill="none" stroke="var(--silk-line)" stroke-width="1.5" opacity="0.82" /></g>
+                <g class="silk-ribbon-2"><path d="M-100,320 C260,180 540,470 900,280 C1190,125 1350,275 1560,150 L1560,315 C1330,435 1170,275 885,430 C525,620 250,320 -100,455 Z" fill="url(#erbeaSilkGrad2)" /><path d="M-100,320 C260,180 540,470 900,280 C1190,125 1350,275 1560,150" fill="none" stroke="var(--silk-line-soft)" stroke-width="1.2" opacity="0.75" /></g>
+                <g class="silk-ribbon-3"><path d="M-140,760 C240,620 560,860 940,670 C1230,525 1390,645 1580,530 L1580,685 C1375,785 1210,660 925,800 C540,985 230,745 -140,895 Z" fill="url(#erbeaSilkGrad3)" /><path d="M-140,760 C240,620 560,860 940,670 C1230,525 1390,645 1580,530" fill="none" stroke="var(--silk-line)" stroke-width="1.1" opacity="0.58" /></g>
+            </svg>
+        </div>
+    </div>
     <div class="wrap">
         <header class="glass topbar">
             <a href="/" class="brand"><img src="/logo.png" alt="Logo ERBEA.ID" width="28" height="28" style="border-radius:8px; object-fit:cover;"><span>ERBEA.ID</span></a>
